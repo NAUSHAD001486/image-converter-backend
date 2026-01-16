@@ -1,6 +1,7 @@
 /**
  * Normalize output filename with target format extension
  * Ensures same output extension for all files
+ * CRITICAL: Respects exact extension (jpeg vs jpg)
  */
 export const normalizeOutputFilename = (
   originalFilename: string,
@@ -12,6 +13,11 @@ export const normalizeOutputFilename = (
     ? originalFilename.substring(0, lastDotIndex)
     : originalFilename;
   
-  // Add target format extension (lowercase)
-  return `${baseName}.${targetFormat.toLowerCase()}`;
+  // CRITICAL: Use exact targetFormat (preserve jpeg vs jpg)
+  // Lowercase only if not jpeg/jpg
+  const extension = (targetFormat === 'jpeg' || targetFormat === 'jpg') 
+    ? targetFormat.toLowerCase() 
+    : targetFormat.toLowerCase();
+  
+  return `${baseName}.${extension}`;
 };

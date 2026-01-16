@@ -92,6 +92,21 @@ export const uploadAndValidate = async (
               return;
             }
 
+            // STRICT REJECTION: BMP and TGA are NOT supported (stability limitations)
+            const detectedFormat = fileType.ext.toLowerCase();
+            if (detectedFormat === 'bmp') {
+              res.status(400).json({ 
+                error: 'BMP images are not supported due to stability limitations. Please upload PNG, JPG, JPEG, WEBP, GIF, or AVIF.'
+              });
+              return;
+            }
+            if (detectedFormat === 'tga') {
+              res.status(400).json({ 
+                error: 'TGA images are not supported. Please convert to PNG or JPG.'
+              });
+              return;
+            }
+
             validatedFiles.push({
               filename: file.originalname,
               buffer: file.buffer,
